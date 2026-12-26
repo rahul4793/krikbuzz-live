@@ -2,6 +2,9 @@
 
 Real-time mobile-first cricket match centre with WebSocket ball-by-ball streaming, gap-free reconnect replay, over predictions with live leaderboard, AI-moderated fan chat, grounded "Ask the Match" AI, and offline PWA scorecard support.
 
+- **Live App (Vercel)**: https://krikbuzz-live-dusky.vercel.app
+- **Live API & WebSocket (Render)**: https://krikbuzz-live-api-gj7a.onrender.com ([Health Check](https://krikbuzz-live-api-gj7a.onrender.com/api/health))
+
 ## Quick Setup
 
 ```bash

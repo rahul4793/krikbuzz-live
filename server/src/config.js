@@ -14,5 +14,5 @@ export const config = {
   llmBaseUrl: (process.env.LLM_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai').replace(/\/$/, ''),
   llmModel: process.env.LLM_MODEL || 'gemini-2.0-flash',
   simulatorIntervalMs: Number(process.env.SIMULATOR_INTERVAL_MS || 2500),
-  corsOrigin: process.env.CORS_ORIGIN || '*'
+  corsOrigin: process.env.CORS_ORIGIN || 'https://krikbuzz-live-dusky.vercel.app'
 };
