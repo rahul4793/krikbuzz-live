@@ -43,6 +43,8 @@ export function loadOfflineSnapshot(matchId) {
   }
 }
 
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+
 export async function apiRequest(path, { method = 'GET', body, token } = {}) {
   const headers = {};
   if (body !== undefined) {
@@ -52,7 +54,7 @@ export async function apiRequest(path, { method = 'GET', body, token } = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(path, {
+  const res = await fetch(`${API_BASE}${path}`, {
     method,
     headers,
     body: body !== undefined ? JSON.stringify(body) : undefined

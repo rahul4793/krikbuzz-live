@@ -44,8 +44,10 @@ export function useMatchSocket({
       if (closedByUser) return;
       setStatus(attempt === 0 ? 'connecting' : 'reconnecting');
 
-      const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const url = `${proto}//${window.location.host}/ws?matchId=${encodeURIComponent(matchId)}&since=${lastSeqRef.current}`;
+      const apiUrl = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+      const wsBase = (import.meta.env.VITE_WS_URL || '').replace(/\/$/, '')
+        || (apiUrl ? apiUrl.replace(/^http/, 'ws') : `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}`);
+      const url = `${wsBase}/ws?matchId=${encodeURIComponent(matchId)}&since=${lastSeqRef.current}`;
       ws = new WebSocket(url);
 
       ws.onopen = () => {
